@@ -1,0 +1,117 @@
+name: itpilot
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_DB: ${DB_NAME:-itpilot}
+      POSTGRES_USER: ${DB_USER:-itpilot}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${ITPILOT_POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/10-itpilot.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${ITPILOT_REDIS_PORT:-16379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  backend:
+    build: ./itpilot-backend
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      BACKEND_PORT: "8080"
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-itpilot}
+      DB_USER: ${DB_USER:-itpilot}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      ITPILOT_HEALTH_SSE_ENABLED: "${ITPILOT_HEALTH_SSE_ENABLED:-true}"
+      ITPILOT_AI_BASE_URL: "${ITPILOT_AI_BASE_URL:-https://api.openai.com/v1}"
+      ITPILOT_AI_API_KEY: "${ITPILOT_AI_API_KEY:-}"
+      ITPILOT_AI_MODEL: "${ITPILOT_AI_MODEL:-}"
+      ITPILOT_AI_TEMPERATURE: "${ITPILOT_AI_TEMPERATURE:-0.3}"
+      ITPILOT_AI_MAX_TOKENS: "${ITPILOT_AI_MAX_TOKENS:-1024}"
+      ITPILOT_AI_STREAM_USAGE: "${ITPILOT_AI_STREAM_USAGE:-true}"
+      ITPILOT_AI_ENCRYPTION_KEY: "${ITPILOT_AI_ENCRYPTION_KEY:-}"
+      ITPILOT_AI_ALLOWED_HOSTS: "${ITPILOT_AI_ALLOWED_HOSTS:-}"
+      ITPILOT_AI_ALLOW_HTTP: "${ITPILOT_AI_ALLOW_HTTP:-false}"
+      ITPILOT_CONTEXT_MODEL_WINDOW: "${ITPILOT_CONTEXT_MODEL_WINDOW:-16384}"
+      ITPILOT_MEMORY_LOCAL_DEMO: "${ITPILOT_MEMORY_LOCAL_DEMO:-false}"
+      ITPILOT_MCP_ENABLED: "${ITPILOT_MCP_ENABLED:-true}"
+      ITPILOT_MCP_URL: "${ITPILOT_MCP_URL:-http://mcp-server:8080/mcp}"
+      ITPILOT_MCP_ALLOWED_TOOLS: "${ITPILOT_MCP_ALLOWED_TOOLS:-get_device_info,list_user_devices,check_network_status,check_vpn_status,check_dns_status,search_fault_history,get_service_status}"
+      ITPILOT_AGENT_KNOWLEDGE_ID: "${ITPILOT_AGENT_KNOWLEDGE_ID:-0}"
+      ITPILOT_EMBEDDING_BASE_URL: "${ITPILOT_EMBEDDING_BASE_URL:-https://api.openai.com/v1}"
+      ITPILOT_RERANK_BASE_URL: "${ITPILOT_RERANK_BASE_URL:-https://api.jina.ai/v1}"
+      ITPILOT_MODEL_CONNECT_TIMEOUT_MS: "${ITPILOT_MODEL_CONNECT_TIMEOUT_MS:-10000}"
+      ITPILOT_MODEL_READ_TIMEOUT_MS: "${ITPILOT_MODEL_READ_TIMEOUT_MS:-60000}"
+      ITPILOT_MODEL_CALL_TIMEOUT_MS: "${ITPILOT_MODEL_CALL_TIMEOUT_MS:-90000}"
+      ITPILOT_MCP_CONNECT_TIMEOUT_MS: "${ITPILOT_MCP_CONNECT_TIMEOUT_MS:-1200}"
+      ITPILOT_MCP_CALL_TIMEOUT_MS: "${ITPILOT_MCP_CALL_TIMEOUT_MS:-3500}"
+      ITPILOT_TOOL_TIMEOUT_MS: "${ITPILOT_TOOL_TIMEOUT_MS:-5000}"
+      ITPILOT_RAG_TOOL_TIMEOUT_MS: "${ITPILOT_RAG_TOOL_TIMEOUT_MS:-18000}"
+      ITPILOT_TASK_TIMEOUT_MS: "${ITPILOT_TASK_TIMEOUT_MS:-420000}"
+      ITPILOT_MULTI_AGENT_MAX_DISPATCHES: "${ITPILOT_MULTI_AGENT_MAX_DISPATCHES:-6}"
+      ITPILOT_MULTI_AGENT_MAX_ROUNDS: "${ITPILOT_MULTI_AGENT_MAX_ROUNDS:-6}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - default
+      - web
+      - tools
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+  mcp-server:
+    build: ./itpilot-mcp-server
+    environment:
+      MCP_BIND: 0.0.0.0
+      MCP_PORT: "8080"
+    networks:
+      - tools
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+  frontend:
+    build: ./itpilot-frontend
+    ports:
+      - "127.0.0.1:${ITPILOT_HTTP_PORT:-18573}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - web
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+volumes:
+  postgres_data:
+  redis_data:
+networks:
+  web:
+  tools:
+    internal: true

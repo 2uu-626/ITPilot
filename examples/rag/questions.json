@@ -1,0 +1,317 @@
+[
+  {
+    "id": "RAG-01",
+    "question": "模拟企业VPN网关和默认端口是什么？",
+    "expectedAnswer": "vpn.example.invalid，443",
+    "source": {
+      "document": "vpn.md",
+      "heading": "VPN入口"
+    }
+  },
+  {
+    "id": "RAG-02",
+    "question": "VPN动态验证码有效期是多少？",
+    "expectedAnswer": "30秒",
+    "source": {
+      "document": "vpn.md",
+      "heading": "多因素认证"
+    }
+  },
+  {
+    "id": "RAG-03",
+    "question": "VPN提示证书已过期应提交什么申请？",
+    "expectedAnswer": "远程访问/证书更新",
+    "source": {
+      "document": "vpn.md",
+      "heading": "证书失效"
+    }
+  },
+  {
+    "id": "RAG-04",
+    "question": "VPN连接成功但内网打不开先检查什么？",
+    "expectedAnswer": "内网DNS与10.20.0.0/16路由",
+    "source": {
+      "document": "vpn.md",
+      "heading": "VPN连接后内网不可达"
+    }
+  },
+  {
+    "id": "RAG-05",
+    "question": "移动端VPN配置二维码多久过期？",
+    "expectedAnswer": "十分钟",
+    "source": {
+      "document": "vpn.md",
+      "heading": "移动客户端"
+    }
+  },
+  {
+    "id": "RAG-06",
+    "question": "默认的模拟内网DNS地址是什么？",
+    "expectedAnswer": "10.20.0.53",
+    "source": {
+      "document": "network.md",
+      "heading": "DNS诊断"
+    }
+  },
+  {
+    "id": "RAG-07",
+    "question": "出现169.254地址后用什么命令申请DHCP租约？",
+    "expectedAnswer": "ipconfig /renew",
+    "source": {
+      "document": "network.md",
+      "heading": "DHCP地址"
+    }
+  },
+  {
+    "id": "RAG-08",
+    "question": "正式员工应加入哪个Wi-Fi SSID？",
+    "expectedAnswer": "ITPilot-Staff",
+    "source": {
+      "document": "network.md",
+      "heading": "Wi-Fi接入"
+    }
+  },
+  {
+    "id": "RAG-09",
+    "question": "丢包率超过多少需要提交并附上现场记录？",
+    "expectedAnswer": "5%",
+    "source": {
+      "document": "network.md",
+      "heading": "丢包检测"
+    }
+  },
+  {
+    "id": "RAG-10",
+    "question": "模拟企业浏览器的PAC地址是什么？",
+    "expectedAnswer": "proxy.example.invalid/office.pac",
+    "source": {
+      "document": "network.md",
+      "heading": "代理设置"
+    }
+  },
+  {
+    "id": "RAG-11",
+    "question": "更新错误0x80070070后应至少保留多少系统盘空间？",
+    "expectedAnswer": "20GB",
+    "source": {
+      "document": "windows.md",
+      "heading": "Windows更新"
+    }
+  },
+  {
+    "id": "RAG-12",
+    "question": "打印队列排障需要重启哪个服务？",
+    "expectedAnswer": "Print Spooler",
+    "source": {
+      "document": "windows.md",
+      "heading": "打印队列"
+    }
+  },
+  {
+    "id": "RAG-13",
+    "question": "Windows蓝屏小型转储文件在哪里？",
+    "expectedAnswer": "C:\\\\Windows\\\\Minidump",
+    "source": {
+      "document": "windows.md",
+      "heading": "蓝屏记录"
+    }
+  },
+  {
+    "id": "RAG-14",
+    "question": "BitLocker恢复请求需要先记录什么ID？",
+    "expectedAnswer": "恢复密钥ID",
+    "source": {
+      "document": "windows.md",
+      "heading": "磁盘加密恢复"
+    }
+  },
+  {
+    "id": "RAG-15",
+    "question": "排查内部远程桌面连接要测试哪个TCP端口？",
+    "expectedAnswer": "3389",
+    "source": {
+      "document": "windows.md",
+      "heading": "远程桌面"
+    }
+  },
+  {
+    "id": "RAG-16",
+    "question": "Office标准套件应去哪安装？",
+    "expectedAnswer": "企业软件中心",
+    "source": {
+      "document": "office.md",
+      "heading": "办公套件安装"
+    }
+  },
+  {
+    "id": "RAG-17",
+    "question": "安装软件中心以外的软件需要谁审批？",
+    "expectedAnswer": "直属主管",
+    "source": {
+      "document": "office.md",
+      "heading": "安装权限"
+    }
+  },
+  {
+    "id": "RAG-18",
+    "question": "Outlook反复验证首先要如何处理旧账号？",
+    "expectedAnswer": "退出旧账号并清除应用内已保存凭据",
+    "source": {
+      "document": "office.md",
+      "heading": "邮件配置"
+    }
+  },
+  {
+    "id": "RAG-19",
+    "question": "会议软件排查音视频时先检查哪两个设备？",
+    "expectedAnswer": "默认麦克风和摄像头",
+    "source": {
+      "document": "office.md",
+      "heading": "会议软件"
+    }
+  },
+  {
+    "id": "RAG-20",
+    "question": "软件升级故障回退到哪个版本？",
+    "expectedAnswer": "上一稳定版本",
+    "source": {
+      "document": "office.md",
+      "heading": "软件回退"
+    }
+  },
+  {
+    "id": "RAG-21",
+    "question": "新增账号权限在IT门户走哪个菜单？",
+    "expectedAnswer": "账号与权限/新增权限",
+    "source": {
+      "document": "accounts.md",
+      "heading": "权限申请入口"
+    }
+  },
+  {
+    "id": "RAG-22",
+    "question": "高权限申请要额外由谁复核？",
+    "expectedAnswer": "信息安全负责人",
+    "source": {
+      "document": "accounts.md",
+      "heading": "审批顺序"
+    }
+  },
+  {
+    "id": "RAG-23",
+    "question": "临时权限最长有效期是多少？",
+    "expectedAnswer": "7天",
+    "source": {
+      "document": "accounts.md",
+      "heading": "临时权限期限"
+    }
+  },
+  {
+    "id": "RAG-24",
+    "question": "收到离岗通知后，最晚何时关闭账号？",
+    "expectedAnswer": "当天",
+    "source": {
+      "document": "accounts.md",
+      "heading": "离岗回收"
+    }
+  },
+  {
+    "id": "RAG-25",
+    "question": "连续输错几次密码会触发锁定？",
+    "expectedAnswer": "5次",
+    "source": {
+      "document": "accounts.md",
+      "heading": "账号解锁"
+    }
+  },
+  {
+    "id": "RAG-26",
+    "question": "多部门关键系统停止服务应登记什么级别？",
+    "expectedAnswer": "P1",
+    "source": {
+      "document": "tickets.md",
+      "heading": "工单优先级"
+    }
+  },
+  {
+    "id": "RAG-27",
+    "question": "工作时间P2工单须多久响应？",
+    "expectedAnswer": "1小时",
+    "source": {
+      "document": "tickets.md",
+      "heading": "响应时限"
+    }
+  },
+  {
+    "id": "RAG-28",
+    "question": "IT工单最低要记录哪些信息？",
+    "expectedAnswer": "症状、发生时间、资产编号、尝试过的措施",
+    "source": {
+      "document": "tickets.md",
+      "heading": "工单要素"
+    }
+  },
+  {
+    "id": "RAG-29",
+    "question": "标记已解决后，满足什么条件才能关闭工单？",
+    "expectedAnswer": "用户确认",
+    "source": {
+      "document": "tickets.md",
+      "heading": "状态变更"
+    }
+  },
+  {
+    "id": "RAG-30",
+    "question": "工单超响应时限需要通知谁？",
+    "expectedAnswer": "值班主管",
+    "source": {
+      "document": "tickets.md",
+      "heading": "交接与升级"
+    }
+  },
+  {
+    "id": "RAG-31",
+    "question": "历史NET-101用什么命令清理DNS缓存？",
+    "expectedAnswer": "ipconfig /flushdns",
+    "source": {
+      "document": "incidents.md",
+      "heading": "案例NET-101 DNS缓存"
+    }
+  },
+  {
+    "id": "RAG-32",
+    "question": "VPN-102中的认证失败最终如何恢复？",
+    "expectedAnswer": "启用自动时间同步",
+    "source": {
+      "document": "incidents.md",
+      "heading": "案例VPN-102 时间漂移"
+    }
+  },
+  {
+    "id": "RAG-33",
+    "question": "WIN-103蓝屏如何回退驱动？",
+    "expectedAnswer": "进入安全模式后回退认可的驱动版本",
+    "source": {
+      "document": "incidents.md",
+      "heading": "案例WIN-103 驱动升级"
+    }
+  },
+  {
+    "id": "RAG-34",
+    "question": "OFF-104授权问题的原因是什么？",
+    "expectedAnswer": "旧设备仍占用许可",
+    "source": {
+      "document": "incidents.md",
+      "heading": "案例OFF-104 授权失效"
+    }
+  },
+  {
+    "id": "RAG-35",
+    "question": "IAM-105重跑目录同步后等待多久？",
+    "expectedAnswer": "15分钟",
+    "source": {
+      "document": "incidents.md",
+      "heading": "案例IAM-105 权限不同步"
+    }
+  }
+]

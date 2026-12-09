@@ -1,0 +1,13 @@
+.knowledge-toolbar, .knowledge-query { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.knowledge-toolbar, .knowledge-search { margin: 16px 0; }
+.knowledge-toolbar .ant-select, .chat-knowledge-select .ant-select { min-width: 230px; max-width: 100%; }
+.knowledge-query .ant-input { flex: 1 1 240px; }
+.knowledge-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 16px; }
+.knowledge-form-grid .ant-input-number, .knowledge-preview { width: 100%; }
+.knowledge-search h2 { margin-top: 0; }
+.chat-knowledge-select { padding: 10px 16px 0; }
+.rag-sources { width: min(100%, 720px); margin: 8px 0; padding: 12px; border: 1px solid #dfe7f3; border-radius: 12px; background: #f8faff; }
+.rag-sources p, .rag-sources .ant-alert { margin: 6px 0; }
+.rag-excerpt { width: 100%; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: white; border: 1px solid #e5eaf2; }
+.rag-excerpt summary { cursor: pointer; overflow-wrap: anywhere; }
+.rag-excerpt pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 8px 0 0; max-height: 260px; overflow-y: auto; }
